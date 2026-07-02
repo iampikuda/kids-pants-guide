@@ -1,0 +1,523 @@
+<title>Pants That Survive the Knees — A Kid-Gear Guide</title>
+<style>
+  :root {
+    --paper:   #EDEFE9;
+    --card:    #FBFBF7;
+    --ink:     #1E241D;
+    --muted:   #5C6056;
+    --line:    #D6D8CD;
+    --spruce:  #2E5A47;
+    --spruce2: #234838;
+    --spruce-tint: #E2ECE4;
+    --blaze:   #BC5F1E;
+    --blaze-tint: #F6E6D6;
+    --steel:   #3A5770;
+    --steel-tint: #E1E7EC;
+
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+
+  .page { background: var(--paper); color: var(--ink); font-family: var(--serif); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 18px 64px; animation: rise .5s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px);} to { opacity: 1; transform: none;} }
+  @media (prefers-reduced-motion: reduce) { .wrap { animation: none;} * { transition: none !important;} }
+
+  /* type */
+  .eyebrow { font-family: var(--sans); font-weight: 700; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--spruce); margin: 0 0 14px; }
+  h1 { font-family: var(--sans); font-weight: 800; letter-spacing: -.02em; line-height: 1.04; font-size: clamp(2.1rem, 7vw, 3.3rem); margin: 0 0 18px; text-wrap: balance; }
+  h2 { font-family: var(--sans); font-weight: 800; letter-spacing: -.01em; font-size: clamp(1.25rem, 4.5vw, 1.6rem); margin: 0; text-wrap: balance; }
+  h3 { font-family: var(--sans); font-weight: 700; font-size: 1.02rem; margin: 0; letter-spacing: -.005em; }
+  p { margin: 0 0 14px; color: var(--muted); }
+  strong { color: var(--ink); font-weight: 700; }
+  a { color: var(--spruce2); }
+
+  /* hero */
+  .hero { padding: 44px 0 26px; border-bottom: 2px solid var(--ink); }
+  .lede { font-size: clamp(1.05rem, 3.4vw, 1.28rem); color: var(--ink); line-height: 1.5; margin: 0 0 20px; max-width: 34em; }
+  .lede b { color: var(--spruce2); }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--sans); }
+  .tag { font-size: .74rem; font-weight: 600; letter-spacing: .02em; padding: 5px 11px; border-radius: 100px; background: #fff; border: 1px solid var(--line); color: var(--muted); }
+
+  /* how-to strip */
+  .howto { display: flex; gap: 12px; align-items: center; background: var(--spruce-tint); border-radius: 12px; padding: 13px 16px; margin-top: 22px; font-family: var(--sans); font-size: .9rem; color: var(--spruce2); }
+  .howto svg { flex: none; }
+  .howto b { color: var(--spruce2); }
+
+  /* sticky nav */
+  .nav { position: sticky; top: 0; z-index: 20; background: rgba(237,239,233,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); margin: 26px -18px 0; padding: 10px 18px; }
+  .nav-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .nav-row::-webkit-scrollbar { display: none; }
+  .nav a { font-family: var(--sans); font-size: .8rem; font-weight: 600; text-decoration: none; color: var(--muted); background: #fff; border: 1px solid var(--line); padding: 7px 13px; border-radius: 100px; white-space: nowrap; transition: all .12s ease; }
+  .nav a:hover { color: var(--ink); border-color: var(--ink); }
+  .nav a:focus-visible { outline: 3px solid var(--blaze); outline-offset: 2px; }
+
+  section { margin-top: 44px; }
+  section[id] { scroll-margin-top: 66px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+  .sec-num { font-family: var(--mono); font-size: .8rem; font-weight: 600; color: var(--blaze); letter-spacing: .04em; flex: none; }
+  .sec-sub { font-family: var(--sans); font-size: .82rem; color: var(--muted); margin: 4px 0 18px; font-weight: 500; }
+
+  /* callout */
+  .callout { background: var(--spruce); color: #fff; border-radius: 16px; padding: 26px 24px; margin-top: 28px; box-shadow: 0 14px 30px -18px rgba(35,72,56,.7); }
+  .callout .kick { font-family: var(--sans); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: .68rem; color: #A9D8BD; margin: 0 0 10px; }
+  .callout p { color: #E7F1EA; margin: 0; font-size: 1.05rem; line-height: 1.55; }
+  .callout b { color: #fff; }
+  .callout .price { color: #FFD9AF; font-weight: 700; font-family: var(--sans); }
+
+  /* interactive layering demo */
+  .demo { margin-top: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .switch { display: inline-flex; gap: 4px; background: #ECEEE7; border-radius: 100px; padding: 4px; font-family: var(--sans); }
+  .switch button { border: none; background: transparent; font-family: var(--sans); font-weight: 700; font-size: .86rem; color: var(--muted); padding: 8px 16px; border-radius: 100px; cursor: pointer; transition: all .15s ease; }
+  .switch button.on { background: #fff; color: var(--ink); box-shadow: 0 2px 6px -2px rgba(0,0,0,.25); }
+  .switch button:focus-visible { outline: 3px solid var(--blaze); outline-offset: 2px; }
+  .demo-body { display: flex; gap: 22px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
+  .demo-stage { flex: none; width: 150px; height: 170px; position: relative; }
+  .demo-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #shellLayer { opacity: 0; transform: scale(.96); transition: opacity .35s ease, transform .35s ease; }
+  .demo.cold #shellLayer { opacity: 1; transform: scale(1); }
+  .demo-cap { flex: 1 1 220px; }
+  .demo-cap p { margin: 0; font-size: .98rem; }
+  .demo-cap .warm-only, .demo.cold .demo-cap .cold-only { display: block; }
+  .demo-cap .cold-only, .demo.cold .demo-cap .warm-only { display: none; }
+
+  /* two-up */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+  @media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+  .layer { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .layer .lab { font-family: var(--sans); font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; margin: 0 0 8px; }
+  .layer.a .lab { color: var(--spruce); }
+  .layer.b .lab { color: var(--steel); }
+  .layer h3 { margin-bottom: 6px; }
+  .layer p { font-size: .92rem; margin: 0; }
+
+  /* tier */
+  .tier { margin-top: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); overflow: hidden; }
+  .tier-top { padding: 16px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); }
+  .tier-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+  .tier-title { font-family: var(--sans); font-weight: 800; font-size: 1.08rem; letter-spacing: -.01em; }
+  .tier-tagline { font-family: var(--sans); font-size: .8rem; color: var(--muted); margin-left: auto; text-align: right; font-weight: 500; line-height: 1.35; }
+  .ribbon { font-family: var(--sans); font-size: .64rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--spruce); padding: 4px 9px; border-radius: 6px; flex: none; }
+  .tier.best { border-color: var(--spruce); box-shadow: 0 0 0 1px var(--spruce); }
+  .cheap .tier-dot { background: var(--blaze); }
+  .best .tier-dot { background: var(--spruce); }
+  .tough .tier-dot { background: var(--steel); }
+
+  /* product row */
+  .rows { display: flex; flex-direction: column; }
+  .row { padding: 18px 20px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 76px 1fr; gap: 16px; align-items: start; }
+  .row:last-child { border-bottom: none; }
+  .tile { width: 76px; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .tile .ico { width: 66px; height: 78px; border-radius: 12px; display: grid; place-items: center; border: 1px solid var(--line); }
+  .tile .ico svg { width: 46px; height: 58px; }
+  .tile .cap { font-family: var(--mono); font-size: .58rem; letter-spacing: .02em; color: var(--muted); text-align: center; }
+  .ico.spruce { color: var(--spruce); background: var(--spruce-tint); }
+  .ico.blaze { color: var(--blaze); background: var(--blaze-tint); }
+  .ico.steel { color: var(--steel); background: var(--steel-tint); }
+  .knee { fill: var(--blaze); stroke: none; }
+
+  .row-main { min-width: 0; }
+  .row h3 { margin-bottom: 5px; }
+  .row .why { font-size: .9rem; margin: 0 0 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .chip { font-family: var(--sans); font-size: .68rem; font-weight: 600; letter-spacing: .015em; padding: 3px 9px; border-radius: 6px; white-space: nowrap; }
+  .chip.size { font-family: var(--mono); background: #eceee7; color: var(--muted); }
+  .chip.ok { background: var(--spruce-tint); color: var(--spruce2); }
+  .chip.check { background: var(--blaze-tint); color: #8f4715; }
+  .chip.warn { background: var(--steel-tint); color: #2c4053; }
+
+  .buy { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .price { font-family: var(--sans); font-weight: 800; font-size: 1.24rem; color: var(--blaze); font-variant-numeric: tabular-nums; letter-spacing: -.01em; line-height: 1; white-space: nowrap; }
+  .price small { font-size: .62rem; font-weight: 600; color: var(--muted); letter-spacing: .02em; margin-left: 6px; }
+  .price .was { color: var(--muted); font-weight: 500; text-decoration: line-through; font-size: .82rem; margin-right: 5px; }
+  .btn { font-family: var(--sans); font-weight: 700; font-size: .9rem; text-decoration: none; color: #fff; background: var(--ink); padding: 11px 18px; border-radius: 10px; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; transition: transform .12s ease, background .12s ease; margin-left: auto; }
+  .btn svg { width: 13px; height: 13px; }
+  .btn:hover { background: var(--spruce2); transform: translateY(-1px); }
+  .btn:focus-visible { outline: 3px solid var(--blaze); outline-offset: 2px; }
+  .btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: #fff; }
+  @media (max-width: 540px) {
+    .row { grid-template-columns: 56px 1fr; gap: 12px; }
+    .tile { width: 56px; }
+    .tile .ico { width: 52px; height: 62px; }
+    .tile .ico svg { width: 36px; height: 46px; }
+    .buy { gap: 10px; }
+    .btn { margin-left: 0; width: 100%; justify-content: center; }
+  }
+
+  /* savers */
+  .savers { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 6px 22px 18px; margin-top: 20px; }
+  .saver { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+  .saver:last-child { border-bottom: none; }
+  .saver .mk { font-family: var(--sans); font-weight: 800; font-size: .9rem; color: var(--spruce); background: var(--spruce-tint); width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; flex: none; }
+  .saver p { margin: 0; font-size: .94rem; }
+  .saver b { color: var(--ink); }
+
+  /* skip */
+  .skip { border-left: 4px solid var(--blaze); background: #fff; border-radius: 0 12px 12px 0; padding: 16px 20px; margin-top: 20px; }
+  .skip h3 { color: #8f4715; margin-bottom: 6px; }
+  .skip p { font-size: .92rem; margin: 0; }
+  .skip a { color: #8f4715; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 22px; padding: 16px 4px 0; border-top: 1px solid var(--line); }
+  .legend div { display: flex; align-items: center; gap: 8px; font-family: var(--sans); font-size: .78rem; color: var(--muted); }
+  footer { margin-top: 40px; padding-top: 20px; border-top: 2px solid var(--ink); font-family: var(--sans); font-size: .78rem; color: var(--muted); }
+  footer b { color: var(--ink); }
+
+  /* print / PDF: keep colours, drop chrome, avoid ugly page breaks */
+  @media print {
+    @page { margin: 12mm; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { background: #fff; }
+    .wrap { animation: none; max-width: 100%; padding: 0; }
+    .nav { display: none; }
+    .callout, .demo, .row, .saver, .layer, .skip, .tier-top { break-inside: avoid; }
+    .btn { background: #1E241D !important; color: #fff !important; }
+    a { text-decoration: none; }
+    /* no toggle in a PDF: hide the switch and show both season explanations */
+    .switch, .demo-sub { display: none !important; }
+    .demo-cap .cold-only { display: block !important; margin-top: 10px; }
+    #shellLayer { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-jogger" viewBox="0 0 80 104">
+      <path d="M22 18 H58 V30 L54 90 H44 L40 54 L36 90 H26 L22 30 Z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/>
+      <line x1="22" y1="23" x2="58" y2="23" stroke="currentColor" stroke-width="3"/>
+      <path d="M38 24 v6 M42 24 v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M26 86 H36 M44 86 H54" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-hiking" viewBox="0 0 80 104">
+      <path d="M22 18 H58 V30 L55 92 H45 L40 54 L35 92 H25 L22 30 Z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/>
+      <line x1="22" y1="23" x2="58" y2="23" stroke="currentColor" stroke-width="3"/>
+      <path class="knee" d="M26 46 H36 L35.5 60 H25.5 Z"/>
+      <path class="knee" d="M44 46 H54 L54.5 60 H44.5 Z"/>
+      <path d="M24 62 H36 M44 62 H56" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3 3"/>
+    </symbol>
+    <symbol id="i-work" viewBox="0 0 80 104">
+      <path d="M21 18 H59 V30 L56 92 H45 L40 54 L35 92 H24 L21 30 Z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/>
+      <line x1="21" y1="23" x2="59" y2="23" stroke="currentColor" stroke-width="3"/>
+      <rect class="knee" x="25" y="45" width="11" height="19" rx="2.5"/>
+      <rect class="knee" x="44" y="45" width="11" height="19" rx="2.5"/>
+      <rect x="27.5" y="48" width="6" height="13" rx="1.5" fill="none" stroke="#fff" stroke-width="1.6"/>
+      <rect x="46.5" y="48" width="6" height="13" rx="1.5" fill="none" stroke="#fff" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="i-snow" viewBox="0 0 80 104">
+      <path d="M30 12 H50 V26 H30 Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M33 12 L29 5 M47 12 L51 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path d="M19 26 H61 V38 L57 94 H45 L40 58 L35 94 H23 L19 38 Z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M22 50 H58 M22 66 H57 M23 80 H56" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+    </symbol>
+    <symbol id="i-patch" viewBox="0 0 80 104">
+      <rect x="16" y="26" width="48" height="48" rx="9" fill="none" stroke="currentColor" stroke-width="3.2" stroke-dasharray="5 4"/>
+      <rect x="23" y="33" width="34" height="34" rx="6" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/>
+      <path d="M33 44 L47 58 M47 44 L33 58" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+    </symbol>
+    <symbol id="i-leg" viewBox="0 0 80 104">
+      <path d="M28 12 H52 V30 L49 96 H41 L40 54 L39 96 H31 L28 30 Z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page">
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">A kid-gear guide · for the knee-destroyer</p>
+    <h1>Pants that outlast the knees</h1>
+    <p class="lede">You don't need a different pant for every season, and you shouldn't spend big while he's still growing. <b>One durable everyday pant runs all year; cheap snow pants go over top for winter.</b> Everything below has live Canadian prices and a button straight to the store.</p>
+    <div class="meta">
+      <span class="tag">🇨🇦 Canada · ships / in-store</span>
+      <span class="tag">Boys size 8–12 (&amp; husky)</span>
+      <span class="tag">Prices in CAD · July 2026</span>
+    </div>
+    <div class="howto">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span><b>How to use this:</b> tap any dark <b>store button</b> to open that shop and check the current price, size and colour. The orange knee in each drawing = a reinforced knee.</span>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <div class="nav-row">
+      <a href="#cheap">Cheapest</a>
+      <a href="#best">Best value</a>
+      <a href="#tough">Toughest</a>
+      <a href="#winter">Winter</a>
+      <a href="#savers">Money savers</a>
+    </div>
+  </nav>
+
+  <div class="callout">
+    <p class="kick">If you only do one thing</p>
+    <p>Grab the <b>Decathlon Quechua MH500 hiking pants</b> <span class="price">$30</span> — reinforced knees, adjustable waist, they even zip off into shorts for summer — plus a <b>$14 pack of iron-on knee patches</b>. That combo covers spring through fall. Add snow pants for winter and you're done.</p>
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>Why one pant works all year</h2></div>
+    <p class="sec-sub demo-sub">Tap the buttons to see how the layering works</p>
+    <div class="demo" id="demo">
+      <div class="switch" role="group" aria-label="Season">
+        <button id="btnWarm" class="on" type="button">☀ Warm months</button>
+        <button id="btnCold" type="button">❄ Winter</button>
+      </div>
+      <div class="demo-body">
+        <div class="demo-stage" aria-hidden="true">
+          <svg viewBox="0 0 80 104" style="color:var(--spruce)"><use href="#i-hiking"/></svg>
+          <svg id="shellLayer" viewBox="0 0 80 104" style="color:var(--steel)"><use href="#i-snow"/></svg>
+        </div>
+        <div class="demo-cap">
+          <p class="warm-only">Spring, summer, fall: he wears the <strong>everyday pant</strong> on its own. Reinforced knees, adjustable waist, comfy enough that he'll actually keep them on. This is the pair worth choosing well.</p>
+          <p class="cold-only">Winter: the <strong>same everyday pant stays on underneath</strong>, and cheap insulated <strong>snow pants pull on over top</strong> for outdoor play, then come off inside (schools make them anyway). You never buy a separate "winter pant."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cheap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Start cheap</h2></div>
+    <p class="sec-sub">His knees will win a few rounds no matter what, so don't overpay early</p>
+    <div class="tier cheap">
+      <div class="tier-top">
+        <span class="tier-dot"></span>
+        <span class="tier-title">Cheapest that survives</span>
+        <span class="tier-tagline">joggers + patches<br>~$10–20 a pair</span>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="tile"><span class="ico blaze"><svg><use href="#i-jogger"/></svg></span><span class="cap">jogger</span></div>
+          <div class="row-main">
+            <h3>Athletic Works &amp; George boys joggers</h3>
+            <p class="why">Walmart's own brands, often sold two-to-a-pack. Soft and comfy so he actually wears them. The everyday workhorse, patch the knees when they go.</p>
+            <div class="chips"><span class="chip size">XS–XL · husky</span><span class="chip check">check price on site</span></div>
+            <div class="buy">
+              <div class="price">~$9–20<small>per pair / 2-pack</small></div>
+              <a class="btn" href="https://www.walmart.ca/en/search?q=boys+jogger+2+pack" target="_blank" rel="noopener noreferrer">Open Walmart <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="tile"><span class="ico blaze"><svg><use href="#i-patch"/></svg></span><span class="cap">patch</span></div>
+          <div class="row-main">
+            <h3>ZEFFFKA iron-on knee patches (12)</h3>
+            <p class="why">The bang-for-buck hack: iron one on and a holed knee is good as new in 5 minutes. Turns a $10 pant into a two-season pant.</p>
+            <div class="chips"><span class="chip size">7.5 × 10.5 cm</span><span class="chip ok">✓ price verified</span></div>
+            <div class="buy">
+              <div class="price">$13.99<small>12 patches</small></div>
+              <a class="btn" href="https://www.amazon.ca/dp/B0716K2W1K" target="_blank" rel="noopener noreferrer">Open Amazon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="tile"><span class="ico blaze"><svg><use href="#i-patch"/></svg></span><span class="cap">patch</span></div>
+          <div class="row-main">
+            <h3>HTVRONT iron-on patches (20)</h3>
+            <p class="why">Same idea, more patches per dollar. Best if you expect repeat blowouts on the same knees.</p>
+            <div class="chips"><span class="chip size">20-pack</span><span class="chip ok">✓ price verified</span></div>
+            <div class="buy">
+              <div class="price">$17.99<small>20 patches</small></div>
+              <a class="btn" href="https://www.amazon.ca/dp/B0814QQXBP" target="_blank" rel="noopener noreferrer">Open Amazon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="best">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Best value</h2></div>
+    <p class="sec-sub">The sweet spot: durable enough to hand down, cheap enough not to sting when he outgrows it</p>
+    <div class="tier best">
+      <div class="tier-top">
+        <span class="ribbon">★ Best pick</span>
+        <span class="tier-dot"></span>
+        <span class="tier-title">The value sweet spot</span>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="tile"><span class="ico spruce"><svg><use href="#i-hiking"/></svg></span><span class="cap">hiking</span></div>
+          <div class="row-main">
+            <h3>Decathlon Quechua Convertible Pants MH500</h3>
+            <p class="why">The standout. Reinforced knees + ripstop ("handles falls"), adjustable clip belt for his growing waist, zip off into shorts for summer, plus a 2-year warranty. One pant, most of the year.</p>
+            <div class="chips"><span class="chip size">age 7–15</span><span class="chip ok">✓ price verified</span><span class="chip warn">2-yr warranty</span></div>
+            <div class="buy">
+              <div class="price">$30<small>decathlon.ca</small></div>
+              <a class="btn" href="https://www.decathlon.ca/en/p/kids-convertible-hiking-pants-mh-500/353396/c231m8919653" target="_blank" rel="noopener noreferrer">Open Decathlon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="tile"><span class="ico spruce"><svg><use href="#i-hiking"/></svg></span><span class="cap">twill</span></div>
+          <div class="row-main">
+            <h3>Old Navy Uniform Straight-Leg Pants</h3>
+            <p class="why">Cotton-twill school pant with reinforced knees, built-in stretch, and an internal adjustable waistband. Comes in Regular, Slim and Plus (husky). Almost always on sale.</p>
+            <div class="chips"><span class="chip size">5–18 · reg/slim/husky</span><span class="chip ok">✓ price verified</span></div>
+            <div class="buy">
+              <div class="price"><span class="was">$34.99</span>$27.99<small>on sale now</small></div>
+              <a class="btn" href="https://oldnavy.gapcanada.ca/browse/product.do?pid=875620023" target="_blank" rel="noopener noreferrer">Open Old Navy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="tile"><span class="ico spruce"><svg><use href="#i-jogger"/></svg></span><span class="cap">jogger</span></div>
+          <div class="row-main">
+            <h3>Old Navy Water-Resistant Joggers</h3>
+            <p class="why">A cheaper everyday-play option from the same trusted shop: water-resistant shell, elastic waist. Great for muddy days when you don't want to risk the good pants.</p>
+            <div class="chips"><span class="chip size">XS–XXL (≈5–16)</span><span class="chip ok">✓ price verified</span></div>
+            <div class="buy">
+              <div class="price"><span class="was">$26.99</span>$13.49<small>on sale now</small></div>
+              <a class="btn" href="https://oldnavy.gapcanada.ca/browse/product.do?pid=494522013" target="_blank" rel="noopener noreferrer">Open Old Navy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tough">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Toughest knees</h2></div>
+    <p class="sec-sub">Only if he wears out everything above, true two-layer knees that basically don't blow through</p>
+    <div class="tier tough">
+      <div class="tier-top">
+        <span class="tier-dot"></span>
+        <span class="tier-title">Heavy-duty workwear</span>
+        <span class="tier-tagline">buy in CAD at Mark's<br>~$35–45 a pair</span>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="tile"><span class="ico steel"><svg><use href="#i-work"/></svg></span><span class="cap">double-knee</span></div>
+          <div class="row-main">
+            <h3>Dickies Boys' Double-Knee Pants</h3>
+            <p class="why">The real thing: <strong>two independent fabric layers</strong> at the knee, when the outer wears through, the inner still holds. Stiffer than joggers, but the knees just don't give up. Buy through Mark's (Canadian, CAD) or Amazon.ca.</p>
+            <div class="chips"><span class="chip size">4–20</span><span class="chip check">check stock / price</span><span class="chip warn">true double-knee</span></div>
+            <div class="buy">
+              <div class="price">~$35<small>Amazon.ca</small></div>
+              <a class="btn" href="https://www.amazon.ca/s?k=dickies+boys+double+knee+pants" target="_blank" rel="noopener noreferrer">Search Amazon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="tile"><span class="ico steel"><svg><use href="#i-work"/></svg></span><span class="cap">canvas</span></div>
+          <div class="row-main">
+            <h3>Carhartt Boys' Super Dux Utility Pant</h3>
+            <p class="why">Heavy canvas + reinforced knees + stretch. Note: reinforced (single tough layer), not true double-knee, but bombproof for the price. Carhartt ships to Canada at a flat $30 with duties included.</p>
+            <div class="chips"><span class="chip size">youth 5–16</span><span class="chip check">USD site, ships to CA</span></div>
+            <div class="buy">
+              <div class="price">~$30<small>USD · +$30 ship</small></div>
+              <a class="btn" href="https://www.carhartt.com/product/802912-211HD8/boys-super-dux-relaxed-fit-utility-work-pant" target="_blank" rel="noopener noreferrer">Open Carhartt <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="tile"><span class="ico steel"><svg><use href="#i-work"/></svg></span><span class="cap">shop CA</span></div>
+          <div class="row-main">
+            <h3>Mark's — Dickies &amp; Carhartt in one place</h3>
+            <p class="why">The Canadian store that stocks both brands in CAD, with in-store pickup so you can check the fit. The easiest no-border, no-duties way to buy workwear pants for him.</p>
+            <div class="chips"><span class="chip ok">🇨🇦 CAD, no border</span><span class="chip check">check stock in your size</span></div>
+            <div class="buy">
+              <div class="price">CAD<small>online + in-store</small></div>
+              <a class="btn ghost" href="https://www.marks.com/en/cat/kids/boys/pants-shorts-DC3000137.html" target="_blank" rel="noopener noreferrer">Open Mark's <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="winter">
+    <div class="sec-head"><span class="sec-num">05</span><h2>The winter layer</h2></div>
+    <p class="sec-sub">Snow pants pulled over the everyday pants, buy once per size</p>
+    <div class="tier tough">
+      <div class="tier-top">
+        <span class="tier-dot"></span>
+        <span class="tier-title">Snow pants</span>
+        <span class="tier-tagline">over-top shell<br>~$45–55</span>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="tile"><span class="ico steel"><svg><use href="#i-snow"/></svg></span><span class="cap">snow</span></div>
+          <div class="row-main">
+            <h3>Decathlon Wedze 500 PNF Ski Pants</h3>
+            <p class="why">Best value snow pant: insulated, waterproof, taped seams, ankle gaiters, and a "grow" system that lets out up to 12 cm as he shoots up. In stock year-round on decathlon.ca.</p>
+            <div class="chips"><span class="chip size">age 6–14</span><span class="chip ok">✓ price verified</span><span class="chip warn">grows +12 cm</span></div>
+            <div class="buy">
+              <div class="price">$55<small>decathlon.ca</small></div>
+              <a class="btn" href="https://www.decathlon.ca/en/p/kids-warm-and-waterproof-ski-pants-500-pnf-age-6-14/332477/c338m8937490" target="_blank" rel="noopener noreferrer">Open Decathlon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="tile"><span class="ico steel"><svg><use href="#i-snow"/></svg></span><span class="cap">snow</span></div>
+          <div class="row-main">
+            <h3>Costco Dakine Kids Snow Pant</h3>
+            <p class="why">Great value when in season. Catch: mostly stocked Oct–Dec, sells out fast, and needs a Costco membership. Worth grabbing if you're a member and see it.</p>
+            <div class="chips"><span class="chip size">XS–XXL</span><span class="chip check">seasonal · membership</span></div>
+            <div class="buy">
+              <div class="price">~$45<small>costco.ca</small></div>
+              <a class="btn ghost" href="https://www.costco.ca/kids-outerwear.html" target="_blank" rel="noopener noreferrer">Open Costco <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="tile"><span class="ico steel"><svg><use href="#i-snow"/></svg></span><span class="cap">snow</span></div>
+          <div class="row-main">
+            <h3>Walmart Athletic Works snow pants</h3>
+            <p class="why">The cheapest option, and the smart one to send to school. Keep a nicer pair for weekends so the good one survives to hand down.</p>
+            <div class="chips"><span class="chip size">XS–XL</span><span class="chip check">check price on site</span></div>
+            <div class="buy">
+              <div class="price">$$<small>lowest</small></div>
+              <a class="btn ghost" href="https://www.walmart.ca/en/search?q=boys+snow+pants" target="_blank" rel="noopener noreferrer">Open Walmart <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="savers">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Growing-kid money savers</h2></div>
+    <p class="sec-sub">Small habits that stretch every dollar while he's shooting up</p>
+    <div class="savers">
+      <div class="saver"><span class="mk">1</span><p><b>Buy one size up and use the waist tabs.</b> Almost every pant sizes 8–12 has internal button-elastic. Sizing up buys 6–12 more months of wear as he grows.</p></div>
+      <div class="saver"><span class="mk">2</span><p><b>Patch, don't replace.</b> A ~$1 iron-on knee patch resurrects a holed pair. Cheapest way to double the life of any pant here.</p></div>
+      <div class="saver"><span class="mk">3</span><p><b>Multipacks beat one premium pair.</b> When he's jumping sizes yearly, three cheap pairs you can rotate and patch out-value one expensive pair he'll outgrow anyway.</p></div>
+      <div class="saver"><span class="mk">4</span><p><b>Save true double-knee for the real destroyer.</b> Only pay up for workwear pants if he wears normal ones out <em>before</em> he outgrows them. Otherwise the extra toughness is wasted money.</p></div>
+    </div>
+  </section>
+
+  <div class="skip">
+    <h3>Heads-up: skip Lands' End "Iron Knee" (from Canada)</h3>
+    <p>Genuinely great reinforced-knee pants with a cult following, but they're priced in <strong>USD (~$71 CAD)</strong> and get hit with duties + tax shipping north. For a fast-growing kid that's overkill. Only worth it if he's an exceptional clothes-destroyer. <a href="https://www.landsend.com/products/boys-iron-knee-pull-on-pants/id_378310" target="_blank" rel="noopener noreferrer">See them here →</a></p>
+  </div>
+
+  <div class="legend">
+    <div><span class="chip ok">✓ price verified</span> we loaded the page and confirmed the CAD price</div>
+    <div><span class="chip check">check price</span> real link, but the store blocks price-checking, confirm on site</div>
+  </div>
+
+  <footer>
+    <p><b>Prices &amp; stock as of 2 July 2026, in CAD.</b> Old Navy, Decathlon and Amazon prices were loaded and confirmed. Walmart, Costco and Mark's block automated price-checking, so those are typical ranges, confirm on the page. Old Navy's sale prices reflect a live Canada-wide promo and will move. Drawings are illustrations of each pant type (orange = reinforced knee); tap a store button for the real photos.</p>
+  </footer>
+
+</div>
+</div>
+
+<script>
+  (function () {
+    var demo = document.getElementById('demo');
+    var warm = document.getElementById('btnWarm');
+    var cold = document.getElementById('btnCold');
+    if (!demo || !warm || !cold) return;
+    function set(isCold) {
+      demo.classList.toggle('cold', isCold);
+      warm.classList.toggle('on', !isCold);
+      cold.classList.toggle('on', isCold);
+    }
+    warm.addEventListener('click', function () { set(false); });
+    cold.addEventListener('click', function () { set(true); });
+  })();
+</script>
